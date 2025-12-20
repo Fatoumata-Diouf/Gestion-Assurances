@@ -17,6 +17,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,6 +35,7 @@ public class HabitatAssuranceController {
      * Créer une nouvelle assurance habitat
      * POST /api/v1/assurances/habitat
      */
+    @PreAuthorize("hasAnyRole('ADMIN','AGENT')")
     @Operation(
             summary = "Créer une nouvelle assurance habitat",
             description = "Permet de créer une nouvelle assurance habitat avec toutes les informations du bien immobilier et du souscripteur"
@@ -61,6 +63,7 @@ public class HabitatAssuranceController {
      * Récupérer toutes les assurances habitat avec pagination et tri
      * GET /api/v1/assurances/habitat
      */
+    @PreAuthorize("hasAnyRole('ADMIN','AGENT')")
     @Operation(
             summary = "Récupérer toutes les assurances habitat avec pagination",
             description = "Retourne une liste paginée de toutes les assurances habitat enregistrées dans le système. " +
@@ -107,6 +110,7 @@ public class HabitatAssuranceController {
      * Mettre à jour une assurance habitat existante
      * PUT /api/v1/assurances/habitat/{id}
      */
+    @PreAuthorize("hasAnyRole('ADMIN','AGENT')")
     @Operation(
             summary = "Mettre à jour une assurance habitat",
             description = "Permet de modifier les informations d'une assurance habitat existante en utilisant son identifiant"

@@ -17,6 +17,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RequiredArgsConstructor
@@ -32,6 +33,7 @@ public class ContratAssuranceController {
      * GET /api/v1/assurances/{type}/{id}
      * Récupérer une assurance par ID et type
      */
+    @PreAuthorize("@securityService.canAccessContrat(#id, #type, authentication)")
     @Operation(summary = "Récupérer une assurance par ID et type")
     @GetMapping("/{type}/{id}")
     public ResponseEntity<ContratAssuranceResponse> getById(
@@ -54,6 +56,7 @@ public class ContratAssuranceController {
      * GET /api/v1/assurances
      * Lister toutes les assurances avec pagination
      */
+    @PreAuthorize("hasAnyRole('ADMIN','AGENT')")
     @Operation(summary = "Lister toutes les assurances avec pagination")
     @GetMapping
     public ResponseEntity<Page<ContratAssuranceResponse>> getAll(
@@ -71,6 +74,7 @@ public class ContratAssuranceController {
      * GET /api/v1/assurances/search
      * Rechercher des assurances avec critères multiples
      */
+    @PreAuthorize("hasAnyRole('ADMIN','AGENT')")
     @Operation(summary = "Rechercher des assurances avec critères multiples")
     @GetMapping("/search")
     public ResponseEntity<Page<ContratAssuranceResponse>> search(
@@ -96,6 +100,7 @@ public class ContratAssuranceController {
     /**
      * PATCH /api/v1/asssurances/{type}/{id}/status
      */
+    @PreAuthorize("hasAnyRole('ADMIN','AGENT')")
     @Operation(summary = "Modifier le statut d'une assurance")
     @PatchMapping("/{type}/{id}/status")
     public ResponseEntity<ContratAssuranceResponse> updateStatus(
@@ -118,6 +123,7 @@ public class ContratAssuranceController {
     /**
      * DELETE /api/v1/assurances/{type}/{id}
      */
+    @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Supprimer une assurance")
     @DeleteMapping("/{type}/{id}")
     public ResponseEntity<Void> delete(
@@ -139,6 +145,7 @@ public class ContratAssuranceController {
     /**
      * GET /api/v1/assurances/stats
      */
+    @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Obtenir les statistiques globales")
     @GetMapping("/stats")
     public ResponseEntity<StatsResponse> getStatistics() {

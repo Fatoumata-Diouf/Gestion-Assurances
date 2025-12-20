@@ -16,9 +16,14 @@ public class User {
     @GeneratedValue
     private Long id;
 
+    @Column(nullable = false)
     private String email;
 
+    @Column(nullable = false)
     private String password;
+
+    private String nom;
+    private String prenom;
 
     @Enumerated(EnumType.STRING)
     private Role role;

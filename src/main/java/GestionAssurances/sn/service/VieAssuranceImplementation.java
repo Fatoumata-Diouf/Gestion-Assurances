@@ -3,6 +3,7 @@ package GestionAssurances.sn.service;
 import GestionAssurances.sn.Utils.AssuranceVieUtils;
 import GestionAssurances.sn.dto.request.VieAssuranceRequest;
 import GestionAssurances.sn.dto.response.VieAssuranceResponse;
+import GestionAssurances.sn.entity.AssuranceAuto;
 import GestionAssurances.sn.entity.AssuranceVie;
 import GestionAssurances.sn.exceptions.DuplicateResourceException;
 import GestionAssurances.sn.exceptions.ResourceNotFoundException;
@@ -18,6 +19,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -112,5 +115,20 @@ public class VieAssuranceImplementation implements VieAssuranceService {
         );
         log.info("Mail bien envoyé!");
         return mapper.vieResponse(updatedAssuranceVie);
+    }
+
+    public boolean existsById(Long id) {
+        return repository.existsById(id);
+    }
+
+    public String getEmailById(Long id) {
+        return repository.findById(id)
+                .map(AssuranceVie::getEmail)
+                .orElse(null);
+    }
+
+    public List<AssuranceVie> findByEmail(String email) {
+        log.info("Récupération des contrats auto pour: {}", email);
+        return repository.findByEmail(email);
     }
 }

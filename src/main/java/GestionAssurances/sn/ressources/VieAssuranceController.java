@@ -17,6 +17,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,6 +35,7 @@ public class VieAssuranceController {
      * Créer une nouvelle assurance vie
      * POST /api/v1/assurances/vie
      */
+    @PreAuthorize("hasAnyRole('ADMIN','AGENT')")
     @Operation(
             summary = "Créer une nouvelle assurance vie",
             description = "Permet de créer une nouvelle assurance vie avec toutes les informations du bénéficiaire et du souscripteur"
@@ -61,6 +63,7 @@ public class VieAssuranceController {
      * Récupérer toutes les assurances vie avec pagination et tri
      * GET /api/v1/assurances/vie
      */
+    @PreAuthorize("hasAnyRole('ADMIN','AGENT')")
     @Operation(
             summary = "Récupérer toutes les assurances vie avec pagination",
             description = "Retourne une liste paginée de toutes les assurances vie enregistrées dans le système. " +
@@ -107,6 +110,7 @@ public class VieAssuranceController {
      * Mettre à jour une assurance vie existante
      * PUT /api/v1/assurances/vie/{id}
      */
+    @PreAuthorize("hasAnyRole('ADMIN','AGENT')")
     @Operation(
             summary = "Mettre à jour une assurance vie",
             description = "Permet de modifier les informations d'une assurance vie existante en utilisant son identifiant"

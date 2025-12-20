@@ -14,6 +14,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -32,6 +33,7 @@ public class DocumentController {
     /**
      * POST /api/v1/assurances/{id}/documents - Upload document
      */
+    @PreAuthorize("hasAnyRole('ADMIN','AGENT')")
     @Operation(
             summary = "Joindre un document",
             description = "Permet d'ajouter un document justificatif à un contrat d'assurance. "
@@ -75,6 +77,7 @@ public class DocumentController {
     /**
      * GET /api/v1/assurances/{id}/documents - Lister documents
      */
+    @PreAuthorize("hasAnyRole('ADMIN','AGENT')")
     @Operation(
             summary = "Lister les documents d'un contrat",
             description = "Récupère la liste de tous les documents associés à un contrat d'assurance"
@@ -96,6 +99,7 @@ public class DocumentController {
     /**
      * GET /api/v1/documents/{id} - Télécharger document
      */
+    @PreAuthorize("@securityService.canAccessDocument(#id, authentication)")
     @Operation(
             summary = "Télécharger un document",
             description = "Permet de télécharger un document spécifique via son ID."
@@ -131,6 +135,7 @@ public class DocumentController {
     /**
      * DELETE /api/v1/documents/{id} - Supprimer document
      */
+    @PreAuthorize("hasAnyRole('ADMIN')")
     @Operation(
             summary = "Supprimer un document",
             description = "Supprime définitivement un documents)"

@@ -16,6 +16,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -33,6 +34,7 @@ public class AutoAssuranceController {
      * Créer une nouvelle assurance auto
      * POST /api/v1/assurances/auto
      */
+    @PreAuthorize("hasAnyRole('ADMIN','AGENT')")
     @Operation(
             summary = "Créer une nouvelle assurance automobile",
             description = "Permet de créer une nouvelle assurance automobile avec toutes les informations du véhicule et du client"
@@ -62,6 +64,7 @@ public class AutoAssuranceController {
      * Récupérer toutes les assurances auto avec pagination et tri
      * GET /api/v1/assurances/auto
      */
+    @PreAuthorize("hasAnyRole('ADMIN','AGENT')")
     @Operation(
             summary = "Récupérer toutes les assurances automobiles avec pagination",
             description = "Retourne une liste paginée de toutes les assurances automobiles enregistrées dans le système. " +
@@ -111,6 +114,7 @@ public class AutoAssuranceController {
      * Mettre à jour une assurance auto existante
      * PUT /api/v1/assurances/auto/{id}
      */
+    @PreAuthorize("hasAnyRole('ADMIN','AGENT')")
     @Operation(
             summary = "Mettre à jour une assurance automobile",
             description = "Permet de modifier les informations d'une assurance automobile existante en utilisant son identifiant"

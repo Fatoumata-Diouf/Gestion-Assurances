@@ -54,6 +54,8 @@ public class DocumentServiceImplementation implements DocumentService {
     public Document uploadDocument(Long contratId, TypeContrat typeContrat, DocumentType type, MultipartFile file) throws IOException {
         log.info("Upload document pour contrat {} - Type: {}", contratId, type);
 
+        validateContratExists(contratId, typeContrat);
+
         // 1. Vérifier que le fichier n'est pas vide
         if (file.isEmpty()) {
             throw new IllegalArgumentException("Le fichier est vide");
@@ -111,11 +113,86 @@ public class DocumentServiceImplementation implements DocumentService {
         // 9. Enregistrer en base de données
         Document saved = repository.save(document);
 
+        try {
+            sendConfirmationMail(saved);
+        } catch (Exception e) {
+            log.warn("Impossible d'envoyer l'email de confirmation: {}", e.getMessage());
+        }
+
         log.info("Document enregistré avec ID : {}", saved.getId());
 
         return saved;
     }
 
+    private void validateContratExists(Long contratId, TypeContrat typeContrat) {
+        log.debug("Validation du contrat ID: {} - Type: {}", contratId, typeContrat);
+
+        if (contratId == null) {
+            throw new IllegalArgumentException("L'ID du contrat ne peut pas être null");
+        }
+
+        if (typeContrat == null) {
+            throw new IllegalArgumentException("Le type de contrat ne peut pas être null");
+        }
+
+        boolean exists;
+        try {
+            switch (typeContrat) {
+                case AUTO:
+                    exists = autoAssurance.existsById(contratId);
+                    break;
+                case HABITAT:
+                    exists = habitatAssurance.existsById(contratId);
+                    break;
+                case VIE:
+                    exists = vieAssurance.existsById(contratId);
+                    break;
+                default:
+                    throw new IllegalArgumentException("Type de contrat inconnu : " + typeContrat);
+            }
+        } catch (Exception e) {
+            log.error("Erreur lors de la validation du contrat: {}", e.getMessage());
+            throw new IllegalArgumentException("Impossible de vérifier l'existence du contrat: " + e.getMessage());
+        }
+
+        if (!exists) {
+            throw new ResourceNotFoundException("Contrat inexistant pour l'ID: " + contratId + " (Type: " + typeContrat + ")");
+        }
+
+        log.debug("Contrat validé avec succès");
+    }
+
+    private void sendConfirmationMail(Document document) {
+        String email = null;
+
+        try {
+            switch (document.getTypeContrat()) {
+                case AUTO:
+                    email = autoAssurance.getEmailById(document.getContratId());
+                    break;
+                case HABITAT:
+                    email = habitatAssurance.getEmailById(document.getContratId());
+                    break;
+                case VIE:
+                    email = vieAssurance.getEmailById(document.getContratId());
+                    break;
+                default:
+                    log.warn("Type de contrat inconnu : {}", document.getTypeContrat());
+                    return;
+            }
+
+            if (email != null && !email.isEmpty()) {
+                String subject = "Confirmation de réception du document";
+                String text = "Votre document '" + document.getOriginalName() + "' a bien été reçu.";
+                emailService.sendEmail(email, subject, text);
+                log.info("Email de confirmation envoyé à: {}", email);
+            } else {
+                log.warn("Aucun email trouvé pour le contrat ID: {}", document.getContratId());
+            }
+        } catch (Exception e) {
+            log.error("Erreur lors de l'envoi de l'email: {}", e.getMessage());
+        }
+    }
     @Override
     @Transactional(readOnly = true)
     @Cacheable(value = "Documents" , key = "#contratId")

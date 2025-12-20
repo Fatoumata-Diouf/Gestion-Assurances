@@ -2,6 +2,7 @@ package GestionAssurances.sn.service;
 
 import GestionAssurances.sn.dto.request.HabitatAssuranceRequest;
 import GestionAssurances.sn.dto.response.HabitatAssuranceResponse;
+import GestionAssurances.sn.entity.AssuranceAuto;
 import GestionAssurances.sn.entity.AssuranceHabitat;
 import GestionAssurances.sn.exceptions.DuplicateResourceException;
 import GestionAssurances.sn.exceptions.ResourceNotFoundException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 
 
 @Service
@@ -113,5 +115,20 @@ public class HabitatAssuranceImplementation implements HabitatAssuranceService {
         );
         log.info("Mail bien envoyé!");
         return mapper.habitatResponse(habitatSaved);
+    }
+
+    public boolean existsById(Long id) {
+        return repository.existsById(id);
+    }
+
+    public String getEmailById(Long id) {
+        return repository.findById(id)
+                .map(AssuranceHabitat::getEmail)
+                .orElse(null);
+    }
+
+    public List<AssuranceHabitat> findByEmail(String email) {
+        log.info("Récupération des contrats auto pour: {}", email);
+        return repository.findByEmail(email);
     }
 }

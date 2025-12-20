@@ -18,6 +18,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -109,4 +111,20 @@ public class AutoAssuranceImplementation implements AutoAssuranceService {
 
         return mapper.toResponse(autoAssurance);
     }
+
+    public boolean existsById(Long id) {
+        return repository.existsById(id);
+    }
+
+    public String getEmailById(Long id) {
+        return repository.findById(id)
+                .map(AssuranceAuto::getEmail)
+                .orElse(null);
+    }
+
+    public List<AssuranceAuto> findByEmail(String email) {
+        log.info("Récupération des contrats auto pour: {}", email);
+        return repository.findByEmail(email);
+    }
+
 }
