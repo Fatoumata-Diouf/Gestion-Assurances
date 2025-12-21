@@ -15,6 +15,6 @@ public interface AutoAssuranceService {
     Page<AutoAssuranceResponse> getAllAutoAssurance(Pageable pageable);
 
     AutoAssuranceResponse  updateAutoAssurance(Long id, AutoAssuranceRequest autoAssuranceRequest);
-
-
+    boolean existsById(Long id);
+    String getEmailById(Long id);
 }

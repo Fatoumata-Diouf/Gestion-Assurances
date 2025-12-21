@@ -12,4 +12,6 @@ public interface HabitatAssuranceService {
     HabitatAssuranceResponse saveHabitatAssurance (HabitatAssuranceRequest habitatAssuranceRequest);
     Page<HabitatAssuranceResponse> getAllHabitatAssurance(Pageable pageable);
     HabitatAssuranceResponse updateHabitatAssurance (Long id, HabitatAssuranceRequest habitatAssuranceRequest);
+    boolean existsById(Long id);
+    String getEmailById(Long id);
 }

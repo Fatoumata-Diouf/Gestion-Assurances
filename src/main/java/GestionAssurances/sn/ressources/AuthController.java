@@ -41,7 +41,7 @@ public class AuthController {
     // ===================== INSCRIPTION =====================
     @Operation(
             summary = "Inscription d'un CLIENT ",
-            description = "Permet de créer un compte utilisateur et de générer les tokens JWT"
+            description = "Permet de créer un client et de générer les tokens JWT"
     )
     @PostMapping("/register")
     public ResponseEntity<?> register(

@@ -295,7 +295,7 @@ public class ContratAssuranceImplementation implements ContratAssuranceService {
                                     Double primeMin,
                                     Double primeMax) {
 
-        // Filtre par nom (insensible à la casse, recherche partielle)
+        // Filtre par nom (insensible à la casse)
         if (nomClient != null && !nomClient.isEmpty()) {
             if (!contrat.getNomPrenom().toLowerCase().contains(nomClient.toLowerCase())) {
                 return false;

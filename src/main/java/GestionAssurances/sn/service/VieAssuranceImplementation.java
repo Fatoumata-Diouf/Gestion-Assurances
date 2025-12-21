@@ -117,18 +117,16 @@ public class VieAssuranceImplementation implements VieAssuranceService {
         return mapper.vieResponse(updatedAssuranceVie);
     }
 
+    @Override
     public boolean existsById(Long id) {
         return repository.existsById(id);
     }
 
+    @Override
     public String getEmailById(Long id) {
         return repository.findById(id)
                 .map(AssuranceVie::getEmail)
                 .orElse(null);
     }
 
-    public List<AssuranceVie> findByEmail(String email) {
-        log.info("Récupération des contrats auto pour: {}", email);
-        return repository.findByEmail(email);
-    }
 }

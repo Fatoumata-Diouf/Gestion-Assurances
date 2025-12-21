@@ -12,4 +12,6 @@ public interface VieAssuranceService {
     VieAssuranceResponse  saveVieAssurance (VieAssuranceRequest vieAssuranceRequest);
     Page<VieAssuranceResponse> getAllVieAssurance(Pageable pageable);
     VieAssuranceResponse updateVieAssurance (Long id, VieAssuranceRequest vieAssuranceRequest);
+    boolean existsById(Long id);
+    String getEmailById(Long id);
 }

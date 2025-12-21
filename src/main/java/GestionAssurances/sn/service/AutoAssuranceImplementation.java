@@ -112,19 +112,17 @@ public class AutoAssuranceImplementation implements AutoAssuranceService {
         return mapper.toResponse(autoAssurance);
     }
 
+    @Override
     public boolean existsById(Long id) {
         return repository.existsById(id);
     }
 
+    @Override
     public String getEmailById(Long id) {
         return repository.findById(id)
                 .map(AssuranceAuto::getEmail)
                 .orElse(null);
     }
 
-    public List<AssuranceAuto> findByEmail(String email) {
-        log.info("Récupération des contrats auto pour: {}", email);
-        return repository.findByEmail(email);
-    }
 
 }
